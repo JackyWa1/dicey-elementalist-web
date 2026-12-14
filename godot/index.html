@@ -117,7 +117,7 @@ body {
       return new Response(buf,{headers:{'Content-Type':'application/wasm'}});
     }
     if(url.endsWith('index.pck')){
-      const bytes = await b64('index.pck.b64', 3);
+      const bytes = await b64('index.pck.b64', 5);
       return new Response(bytes,{headers:{'Content-Type':'application/octet-stream'}});
     }
     return origFetch(input, init);
@@ -126,7 +126,7 @@ body {
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2345200,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5086384,"index.wasm":35376909},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
