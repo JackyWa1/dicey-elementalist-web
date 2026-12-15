@@ -1,0 +1,290 @@
+/* Meowney Dice visual layer: deep-blue + gold + parchment, cut-image art */
+:root{--ink:#f7ecd2;--gold:#e8b64c;--gold2:#8a5a1d;--panel:#16233f;--panel2:#1d2f52;--parch:#f3e3bd}
+*{box-sizing:border-box}
+body{background:#0d1628;color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif}
+.arcane-backdrop,.vignette-overlay,#dustCanvas{display:none!important}
+.app-shell{max-width:760px;margin:0 auto;padding:6px}
+.top-bar{background:linear-gradient(180deg,#22365e,#16233f);border:2px solid var(--gold2);border-radius:14px;padding:6px 8px}
+.brand-title{color:var(--gold);font-weight:900}
+.hud-pill,.btn-chip{background:#0f1c33;color:var(--ink);border:1px solid #6b5322;border-radius:999px;padding:3px 9px;font-size:.78rem}
+.btn-chip:disabled{opacity:.45}
+.relics-bar{background:#16233f;border:1px solid #6b5322;border-radius:12px;padding:4px 8px;margin-top:6px}
+.view-panel{display:none}.view-panel.active{display:block}
+.enc-panel,.select-card,.tavern-panel{background:linear-gradient(180deg,rgba(22,35,63,.94),rgba(13,22,40,.96));border:2px solid var(--gold2);border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#viewSelect{background:var(--asset-assets-opt-bg-tavern-jpg) center/cover;border-radius:18px;padding:10px;min-height:92dvh}
+#viewSelect .select-card{background:rgba(13,22,40,.82)}
+.select-title,.enc-title{color:var(--gold);font-weight:900;font-size:1.25rem}
+.select-sub,.enc-sub{color:#d8c9a3;font-size:.82rem}
+.class-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px}
+.class-card{flex:0 0 min(82vw,340px);scroll-snap-align:center;text-align:left;background:linear-gradient(180deg,#f7ecd2,#e8d3a3);color:#33240d;border:3px solid var(--gold2);border-radius:18px;padding:12px;cursor:pointer}
+.class-card.selected{outline:4px solid #37c8e8;box-shadow:0 0 22px rgba(55,200,232,.7)}
+.class-card .avatar-box{width:150px!important;height:150px!important;margin:0 auto}
+.class-card .avatar-box img{width:100%;height:100%;object-fit:contain}
+.class-name{font-size:1.2rem;font-weight:900;text-align:center}
+.class-archetype{text-align:center;color:#6b5322}
+.class-passive-box,.class-skills-box{background:rgba(255,255,255,.45);border-radius:10px;padding:7px;margin-top:7px;font-size:.8rem;line-height:1.45}
+.mini-card-pill{display:inline-block;background:#22365e;color:#fff;border-radius:999px;padding:2px 8px;margin:2px;font-size:.75rem}
+.btn-gold{background:linear-gradient(180deg,#ffd873,#d99a2b);color:#3a2705;border:2px solid #8a5a1d;border-radius:12px;padding:9px 16px;font-weight:900;cursor:pointer}
+.btn-gold:disabled,.btn-primary:disabled{filter:grayscale(.8);opacity:.45;cursor:not-allowed}
+.btn-primary{background:linear-gradient(180deg,#2c4a7d,#16233f);color:#fff;border:2px solid var(--gold);border-radius:12px;padding:9px 14px;font-weight:800;cursor:pointer}
+/* doors */
+.room-scene{position:relative;min-height:52dvh;border-radius:18px;overflow:hidden;background:var(--asset-assets-opt-bg-act1-jpg) center/cover;border:2px solid var(--gold2)}
+.room-scene.act-bg-2{background-image:var(--asset-assets-opt-bg-act2-jpg)}
+.room-scene.act-bg-3{background-image:var(--asset-assets-opt-bg-act3-jpg)}
+.room-scene::after{content:"";position:absolute;left:4%;right:4%;bottom:2%;height:34%;background:var(--asset-assets-cut-door-platform-png) center/contain no-repeat;opacity:.95}
+.room-doors{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:8px;min-height:52dvh;padding:12px 8px 9dvh}
+.room-door{background:transparent;border:0;color:#fff;cursor:pointer;width:min(31vw,190px);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.door-img{width:100%;max-height:34dvh;object-fit:contain}
+.door-mon{position:absolute;margin-top:9dvh;width:64px;height:64px}.door-mon img{width:100%;height:100%;object-fit:contain}
+.door-sign{background:linear-gradient(180deg,#8a5a1d,#5d3c10);border:2px solid var(--gold);border-radius:999px;padding:3px 12px;font-weight:900}
+.door-name{font-weight:900;text-shadow:0 2px 4px #000;font-size:.9rem;text-align:center}
+.door-sub{font-size:.72rem;text-shadow:0 2px 4px #000;text-align:center}
+.room-hero{position:absolute;z-index:3;left:50%;bottom:1%;transform:translateX(-50%);width:92px;height:92px;pointer-events:none}
+.room-hero img{width:100%;height:100%;object-fit:contain}
+.floor-track{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0}
+.track-step{background:#0f1c33;border:2px solid #6b5322;border-radius:999px;min-width:30px;text-align:center;padding:3px 6px;font-size:.7rem}
+.track-step.now{border-color:#37c8e8;box-shadow:0 0 12px #37c8e8}.track-step.done{background:#8a5a1d}
+/* shop / camp / event / codex */
+.shop-cards-grid,.shop-artifacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.shop-services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.service-card{background:var(--parch);color:#33240d;border:2px solid var(--gold2);border-radius:14px;padding:10px}
+.service-card div{color:#5d4a26!important}
+.camp-choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.camp-option{background:var(--parch);color:#33240d;border:2px solid var(--gold2);border-radius:14px;padding:14px;text-align:left;cursor:pointer}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(5,10,20,.72);z-index:60;align-items:center;justify-content:center;padding:10px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:linear-gradient(180deg,#22365e,#101d36);border:3px solid var(--gold);border-radius:18px;max-width:720px;width:100%;max-height:92dvh;overflow:auto;padding:14px}
+.modal-title{color:var(--gold);font-weight:900;font-size:1.15rem}
+.deck-grid,.reward-grid,.artifact-choice-grid,.codex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.codex-grid{grid-template-columns:repeat(3,1fr)}
+/* cards */
+.skill-card{position:relative;background:linear-gradient(180deg,#f7ecd2,#e6cf9c);color:#33240d;border:3px solid #8a5a1d;border-radius:14px;padding:5px;cursor:pointer;text-align:center;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.skill-card[data-theme="fire"]{border-color:#c33}.skill-card[data-theme="ice"]{border-color:#2a7fc9}
+.skill-card[data-theme="wind"]{border-color:#2e9e5b}.skill-card[data-theme="earth"]{border-color:#a8741a}
+.skill-card[data-theme="light"]{border-color:#d9a400}.skill-card[data-theme="dark"]{border-color:#7b3fc9}
+.skill-card.playable{box-shadow:0 0 0 3px #37e0f0,0 0 18px rgba(55,224,240,.95)}
+.skill-card.used,.skill-card.silenced,.skill-card.overloaded{filter:grayscale(.7);opacity:.65}
+.card-front-content{display:flex;flex-direction:column;gap:3px;height:100%}
+.card-top-bar{border-radius:8px;padding:3px 4px;color:#fff;font-weight:900;background:#5d6b82}
+[data-theme="fire"] .card-top-bar{background:linear-gradient(90deg,#b91c1c,#ea580c)}
+[data-theme="ice"] .card-top-bar{background:linear-gradient(90deg,#0369a1,#38bdf8)}
+[data-theme="wind"] .card-top-bar{background:linear-gradient(90deg,#15803d,#4ade80)}
+[data-theme="earth"] .card-top-bar{background:linear-gradient(90deg,#92400e,#d97706)}
+[data-theme="light"] .card-top-bar{background:linear-gradient(90deg,#b45309,#facc15)}
+[data-theme="dark"] .card-top-bar{background:linear-gradient(90deg,#581c87,#a855f7)}
+.card-name{font-size:clamp(.72rem,2.6vw,.95rem);line-height:1.15}
+.card-rarity-badge,.card-tag{font-size:.62rem;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:1px 6px}
+.card-art-stage{flex:0 0 34%;min-height:0;border-radius:8px;overflow:hidden;border:1px solid #8a5a1d}
+.card-art-img{width:100%;height:100%;object-fit:cover;display:block}
+.card-desc-well{flex:1;font-size:clamp(.62rem,2.2vw,.78rem);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.card-footer-row{display:flex;justify-content:center;align-items:center;gap:4px;min-height:24px}
+.cond-icon img,.elem-img{width:22px;height:22px;object-fit:contain;vertical-align:middle}
+.cond-text{font-size:.68rem;font-weight:800}
+.card-inspect-chip{background:#22365e;color:#fff;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+.card-badges-inline{font-size:.62rem}.kw-pill{background:#7c2d12;color:#fff;border-radius:999px;padding:1px 6px;margin:1px}
+.card-enchant-well{font-size:.62rem;background:#ede9fe;border-radius:6px;padding:2px}
+.card-overlay-stamp{position:absolute;inset:auto 6px 40% 6px;background:rgba(0,0,0,.72);color:#fff;border:2px solid #facc15;border-radius:8px;font-weight:900;padding:3px}
+.card-back-face{position:absolute;inset:0;background:#16233f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card-back-img{width:56px;height:56px;object-fit:contain}
+.skill-card-empty{border:3px dashed #7d8aa5;border-radius:14px;color:#aebbd2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(13,22,40,.55);font-size:.75rem}
+.empty-slot-img{width:42px;height:42px;object-fit:contain}
+/* ===== BATTLE single screen ===== */
+body.battle-mode{overflow:hidden}
+body.battle-mode .top-bar,body.battle-mode .relics-bar{display:none}
+body.battle-mode .app-shell{padding:0;max-width:760px}
+body.in-battle #viewBattle.active{display:grid;height:100dvh;grid-template-rows:6dvh 37dvh 5dvh 28dvh 8dvh 16dvh;background:#0d1628;overflow:hidden}
+.battle-top{display:flex;align-items:center;gap:6px;padding:4px 8px;background:linear-gradient(180deg,#22365e,#101d36);border-bottom:2px solid var(--gold2);min-height:0}
+.battle-top .passive-badge{flex:1;text-align:left;background:#0f1c33;color:#ffe9a8;border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font-size:clamp(.62rem,2.2vw,.8rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.enemy-turn-mark{background:#7c2d12;color:#fff;border-radius:999px;padding:4px 9px;font-size:.75rem;font-weight:900;white-space:nowrap}
+.battle-gear{background:transparent;border:0;cursor:pointer;padding:0}.battle-gear img{width:36px;height:36px;object-fit:contain;display:block}
+.battle-stage{position:relative;overflow:hidden;background:center/cover no-repeat}
+.battle-stage.act-1{background-image:var(--asset-assets-opt-bg-act1-jpg)}
+.battle-stage.act-2{background-image:var(--asset-assets-opt-bg-act2-jpg)}
+.battle-stage.act-3{background-image:var(--asset-assets-opt-bg-act3-jpg)}
+.battle-stage .combatant-card{background:transparent;border:0;box-shadow:none}
+.enemy-left-col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:1.2dvh}
+.combatant-top{display:flex;flex-direction:column;align-items:center;gap:2px;order:1}
+#enemyAvatar{order:2;width:min(38vw,190px);height:19dvh;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 10px 8px rgba(0,0,0,.5))}
+#enemyAvatar img{max-width:100%;max-height:100%;object-fit:contain}
+.combatant-info{text-align:center}
+.combatant-name{font-weight:900;color:#fff;text-shadow:0 2px 5px #000;font-size:clamp(.95rem,3.6vw,1.3rem)}
+.combatant-role{color:#ffe9a8;text-shadow:0 2px 4px #000;font-size:.72rem;margin-left:6px}
+.enemy-meta-badges{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.weakness-pill{background:rgba(124,45,18,.92);color:#fff;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800}
+.weakness-pill img{width:16px;height:16px}
+.hp-bar-wrap{order:0;position:relative;width:min(62vw,340px);height:20px;background:rgba(0,0,0,.65);border:2px solid var(--gold);border-radius:999px;overflow:hidden}
+.hp-bar-fill{height:100%;transition:width .35s}.hp-bar-fill.enemy{background:linear-gradient(90deg,#dc2626,#f87171)}
+.hp-bar-fill.player{background:linear-gradient(90deg,#0284c7,#38bdf8)}
+.hp-bar-trail{display:none}
+.hp-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.8rem;text-shadow:0 1px 3px #000}
+.status-row{order:3;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:92%}
+.status-badge{background:rgba(13,22,40,.88);color:#ffe9a8;border:1px solid var(--gold2);border-radius:999px;padding:1px 7px;font-size:.66rem}
+.hero-back{position:absolute;z-index:4;left:50%;bottom:2.2dvh;transform:translateX(-50%);width:min(30vw,150px);height:15dvh;pointer-events:none;text-align:center}
+.hero-back img{max-height:12.5dvh;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 7px rgba(0,0,0,.55))}
+.hero-ring{width:74%;height:14px;margin:-8px auto 0;border:3px solid rgba(125,240,255,.9);border-radius:50%;box-shadow:0 0 14px rgba(125,240,255,.8)}
+.hero-shield{display:inline-block;background:#0369a1;color:#fff;border:2px solid #bae6fd;border-radius:999px;padding:1px 10px;font-weight:900;font-size:.75rem;margin-top:2px}
+.battle-banner{position:absolute;z-index:6;left:3%;right:3%;bottom:.4dvh;background:rgba(13,22,40,.82);border:1px solid var(--gold2);border-radius:999px;color:#ffe9a8;text-align:center;font-size:clamp(.62rem,2.2vw,.78rem);padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.enemy-right-col{position:absolute;z-index:7;left:2%;right:2%;bottom:4.2dvh;display:none;background:rgba(13,22,40,.88);border:2px solid #b91c1c;border-radius:14px;padding:6px}
+body.enemy-phase .enemy-right-col{display:block}
+body.enemy-phase .hand-section,body.enemy-phase .battle-dice-row{filter:brightness(.45);pointer-events:none}
+.enemy-dice-bar{display:flex;align-items:center;gap:6px;justify-content:center;color:#fff;font-size:.75rem}
+.enemy-dice-tray{display:flex;gap:5px}.enemy-die{position:relative;width:38px;height:38px}.enemy-die img{width:100%;height:100%;object-fit:contain}
+.enemy-hand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px}
+.enemy-mini-card{background:var(--parch);color:#33240d;border:2px solid #8a5a1d;border-radius:10px;padding:5px;font-size:.68rem;cursor:pointer}
+.enemy-mini-card.lit{box-shadow:0 0 0 3px #f87171,0 0 16px #ef4444;transform:scale(1.04)}
+.enemy-mini-card.used{opacity:.45;filter:grayscale(.8)}
+.mini-card-top{font-weight:900}.mini-desc{line-height:1.25}
+.vfx-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.vfx-slash{position:absolute;left:50%;bottom:16%;width:130px;height:130px;margin-left:-65px;border-radius:50%;border:10px solid transparent;animation:vfxFly .55s ease-out forwards;filter:drop-shadow(0 0 14px currentColor)}
+.vfx-slash::after{content:"";position:absolute;inset:18px;border-radius:50%;border:6px solid currentColor;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(35deg)}
+@keyframes vfxFly{0%{transform:translateY(60px) scale(.55) rotate(-25deg);opacity:0}25%{opacity:1}100%{transform:translateY(-17dvh) scale(1.35) rotate(30deg);opacity:0}}
+.vfx-fire{color:#ff7b00}.vfx-ice{color:#38e1ff}.vfx-wind{color:#4ade80}.vfx-earth{color:#fbbf24}
+.vfx-light{color:#fde047}.vfx-dark{color:#c084fc}.vfx-neutral{color:#e2e8f0}
+.enemy-hit{animation:enemyHit .4s}@keyframes enemyHit{25%{transform:translateX(-7px);filter:brightness(2) sepia(1) hue-rotate(-45deg)}55%{transform:translateX(6px)}}
+.float-layer{position:absolute;inset:0;pointer-events:none;z-index:8}
+.float-num{position:absolute;top:16%;transform:translateX(-50%);font-weight:900;font-size:clamp(1rem,4.5vw,1.6rem);text-shadow:0 2px 0 #000,0 0 12px rgba(0,0,0,.6);animation:floatUp 1.05s ease-out forwards;white-space:nowrap}
+.float-num[data-lane="1"]{top:24%}.float-num[data-lane="2"]{top:32%}
+@keyframes floatUp{to{transform:translate(-50%,-46px);opacity:0}}
+#playerFloat .float-num{top:auto;bottom:18%}
+/* mid row */
+.battle-mid{display:flex;align-items:center;gap:8px;padding:3px 8px;background:linear-gradient(180deg,#2a1d0d,#171006);border-top:2px solid var(--gold2);border-bottom:2px solid var(--gold2)}
+.hud-potions{display:flex;gap:6px}
+.potion-slot-btn{position:relative;width:44px;height:44px;background:#3b2a12;border:2px solid var(--gold2);border-radius:10px;cursor:pointer;color:#fff;padding:2px}
+.potion-slot-btn.empty{opacity:.45;cursor:default}
+.potion-img{width:30px;height:30px;object-fit:contain;display:block;margin:0 auto}
+.potion-slot-label{font-size:.56rem;display:block;line-height:1}
+.deck-btn{background:#22365e;color:#fff;border:2px solid var(--gold);border-radius:10px;width:52px;height:44px;font-weight:900;cursor:pointer}
+.deck-btn img{width:24px;height:24px;object-fit:contain;display:block;margin:0 auto}
+.battle-mid .spacer{flex:1}
+#btnEndTurn{background:linear-gradient(180deg,#ffd873,#d99a2b);color:#3a2705;border:3px solid #8a5a1d;border-radius:14px;padding:9px 20px;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 4px 0 #8a5a1d}
+#btnEndTurn:disabled{filter:grayscale(.8);opacity:.5}
+/* hand */
+.hand-section{background:linear-gradient(180deg,#1d2f52,#101d36);padding:5px 7px;min-height:0}
+.hand-header{display:none}
+.hand-grid-6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:7px;height:100%}
+/* dice */
+.battle-dice-row{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#3b2a12,#241806);border-top:2px solid var(--gold2);padding:3px}
+.dice-tray{display:flex;gap:8px;justify-content:center}
+.die-btn{position:relative;width:min(14vw,62px);height:min(14vw,62px);max-height:7.2dvh;background:transparent;border:0;cursor:pointer;padding:0}
+.die-btn .elem-img{width:100%;height:100%;object-fit:contain}
+.die-btn.locked{filter:drop-shadow(0 0 10px #facc15)}
+.lock-chain-img{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);object-fit:contain;pointer-events:none}
+.ice-overlay-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.88;pointer-events:none}
+.die-btn:disabled{cursor:default}
+#diceAvailBadge{background:#0f1c33;color:#ffe9a8;border:1px solid var(--gold2);border-radius:999px;padding:3px 8px;font-size:.7rem}
+/* HUD */
+.battle-hud{display:grid;grid-template-columns:1.25fr 1.5fr .72fr;gap:7px;align-items:center;background:linear-gradient(180deg,#22365e,#0d1628);border-top:3px solid var(--gold2);padding:5px 8px;min-height:0}
+.player-mini-unit{display:flex;gap:7px;align-items:center;min-width:0}
+.player-mini-avatar{width:58px;height:58px;flex:0 0 58px;border:3px solid var(--gold);border-radius:50%;overflow:hidden;background:#7dd3fc}
+.player-mini-avatar img{width:100%;height:100%;object-fit:contain}
+.player-hp-col{flex:1;min-width:0}
+.player-name-row{color:#fff;font-weight:900;font-size:.8rem;white-space:nowrap;overflow:hidden}
+.player-hp-bar{width:100%;height:18px}
+.xp-bar{height:8px;background:rgba(0,0,0,.6);border:1px solid var(--gold2);border-radius:999px;margin-top:3px;overflow:hidden}
+.xp-bar i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#d97706,#facc15)}
+#playerStatuses{display:none}
+.skills-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.skill-btn{position:relative;background:linear-gradient(180deg,#2c4a7d,#16233f);color:#fff;border:2px solid var(--gold);border-radius:13px;padding:5px 6px 5px 46px;text-align:left;cursor:pointer;min-height:58px}
+.skill-btn:disabled{filter:grayscale(.75);opacity:.55}
+.skill-icon-img{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:36px;height:36px;object-fit:contain}
+.skill-btn-top{font-weight:900;font-size:.78rem;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.skill-cd-pill{background:#b45309;border-radius:999px;padding:0 7px;font-size:.65rem}
+.skill-btn-desc{font-size:.62rem;line-height:1.25;color:#dbeafe;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#btnReroll{position:relative;background:transparent;border:0;cursor:pointer;color:#3a2705;font-weight:900;padding:0}
+#btnReroll img{width:min(19vw,84px);height:min(19vw,84px);max-height:11dvh;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 5px 8px rgba(0,0,0,.5))}
+#btnReroll .reroll-label{display:block;margin-top:-8px;font-size:.78rem;color:#ffe9a8;text-shadow:0 2px 3px #000}
+#btnReroll:disabled{filter:grayscale(.85);opacity:.5}
+.hud-relics{grid-column:1/-1;display:flex;align-items:center;gap:5px;min-height:0;overflow:hidden}
+.hud-relics .relic-list{display:flex;gap:4px;overflow-x:auto}
+.relic-pill{background:#0f1c33;border:1px solid var(--gold2);border-radius:9px;padding:1px;cursor:pointer;color:#fff;font-size:.62rem;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.relic-img{width:28px;height:28px;object-fit:contain;display:block}
+.artifact-icon-ring .relic-img{width:44px;height:44px}
+.artifact-icon-ring.lg .relic-img{width:64px;height:64px}
+@media (max-width:430px){
+ .shop-cards-grid,.deck-grid,.reward-grid,.codex-grid{grid-template-columns:repeat(2,1fr)}
+ .battle-hud{grid-template-columns:1.1fr 1.45fr .65fr;gap:5px;padding:4px 5px}
+ .player-mini-avatar{width:46px;height:46px;flex-basis:46px}
+ .skill-btn{padding-left:38px}.skill-icon-img{width:30px;height:30px}
+ .card-desc-well{-webkit-line-clamp:3}
+}
+@media (min-width:620px){.class-card{flex-basis:360px}}
+
+body.in-battle .battle-zone-enemy{display:block;flex:none;padding:0}
+body.in-battle .enemy-left-col{display:flex}
+body.in-battle .enemy-left-col .avatar-box{width:min(38vw,190px);height:19dvh}
+body.in-battle .enemy-left-col .combatant-name{font-size:clamp(.95rem,3.6vw,1.3rem)}
+body.in-battle .hand-section{flex:none}
+
+/* fixes vs legacy battle CSS */
+body.in-battle #viewBattle.active{grid-template-columns:minmax(0,1fr);width:100%}
+#viewBattle>*{min-width:0;min-height:0;order:0!important}
+.battle-stage #enemyCard{position:absolute;inset:0}
+.enemy-left-col{height:100%}
+.combatant-top{flex:1;min-height:0;width:100%}
+#enemyAvatar{flex:0 0 17dvh}
+body.in-battle .die-btn{background:transparent!important;border:0!important;box-shadow:none!important}
+.die-btn .elem-img{width:100%!important;height:100%!important}
+.battle-mid{gap:5px;padding:3px 6px}
+.potion-slot-btn{width:40px;height:40px}
+#btnEndTurn{padding:8px 12px;font-size:.92rem;white-space:nowrap}
+body .btn-chip,body .hud-pill{background:#0f1c33;color:#f7ecd2}
+.class-card,.class-card .class-name,.class-card .class-archetype{color:#33240d}
+.class-card .class-hp-tag{background:#22365e;color:#fff;border-radius:999px;padding:2px 9px;font-size:.75rem;font-weight:800}
+.track-step{white-space:nowrap}
+@media (max-width:520px){.track-legend{display:none}.track-step{min-width:24px;font-size:.62rem;padding:2px 4px}}
+.hand-grid-6{min-height:0}
+.skill-card{min-height:0}
+.hand-grid-6{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;width:100%}
+#enemyAvatar{flex-basis:12.5dvh;height:12.5dvh}
+.hero-back{height:13dvh;bottom:3.4dvh}.hero-back img{max-height:10.5dvh}
+#enemyAvatar img{height:11dvh;width:auto}
+.hero-back img{max-height:9.5dvh}
+.hand-section .card-rarity-badge,.hand-section .card-tag{display:none}
+.hand-section .card-top-bar{padding:2px}
+.hand-section .card-art-stage{flex-basis:30%}
+.hand-section .card-desc-well{font-size:.7rem;line-height:1.25;-webkit-line-clamp:2}
+.hand-section .cond-icon img{width:18px;height:18px}
+.hand-section .card-footer-row{min-height:19px}
+body .skill-btn{background:linear-gradient(180deg,#2c4a7d,#16233f)!important;color:#fff!important;min-height:50px}
+.skill-btn-top{color:#fff}
+.player-name-row{font-size:.72rem}
+.player-mini-avatar{width:48px;height:48px;flex-basis:48px}
+#btnReroll img{width:62px;height:62px}
+.hud-relics .relic-img{width:22px;height:22px}
+.battle-hud{row-gap:2px}
+body.in-battle .enemy-left-col .avatar-box{height:12dvh!important}
+.card-front-content{min-height:0}
+.card-art-stage{min-height:0}
+.card-desc-well{min-height:0}
+.skill-btn-top span{color:#fff!important}
+.skill-btn-desc{color:#dbeafe!important}
+.player-mini-avatar{width:44px;height:44px;flex-basis:44px}
+.skill-btn{min-height:46px}
+#btnReroll img{width:54px;height:54px}
+#btnReroll .reroll-label{margin-top:-4px;font-size:.7rem}
+.hud-relics{height:24px}
+.combatant-top{flex:0 1 auto;justify-content:flex-start}
+.enemy-left-col{justify-content:flex-start}
+body.in-battle .enemy-left-col{justify-content:flex-start!important}
+body.in-battle .combatant-top{justify-content:flex-start!important}
+.combatant-info{position:absolute;top:26px;left:0;right:0;z-index:3}
+#enemyAvatar{margin-top:62px}
+.status-row{position:absolute;top:96px;left:4%;right:4%;z-index:3}
+body.in-battle .skill-btn{padding:4px 6px 4px 44px!important}
+body.in-battle .skill-btn-desc{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.6rem}
+.skill-btn-top span{color:#2e1f0e!important}
+.skill-btn-desc{color:#5d4826!important}
+#enemyAvatar{margin-top:48px}
+.hero-back img{max-height:8.5dvh}
+.hand-section .card-art-stage{flex-basis:24%}
+.hand-section .card-name{font-size:.82rem}
+body.in-battle #viewBattle.active{grid-template-rows:5.5dvh 35dvh 5dvh 31dvh 7.5dvh 16dvh}
+.status-row{top:104px;left:2%;right:auto;max-width:42%;justify-content:flex-start}
+body.in-battle .skill-btn-desc{-webkit-line-clamp:1}
+.player-mini-avatar{width:40px;height:40px;flex-basis:40px}
+@media (max-width:430px){
+ body.in-battle .skill-btn{padding-left:34px!important}
+ .skill-icon-img{width:26px;height:26px}
+ .skill-btn-top{font-size:.72rem}
+ .player-name-row .combatant-role{display:none}
+}
